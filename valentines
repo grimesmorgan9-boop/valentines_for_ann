@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💌 A Letter for Ann</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Helvetica", sans-serif;
+      background: #fff0f5;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .container {
+      position: relative;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 20px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+      position: absolute;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="screen">
+  <h2>Dear Ann 💖</h2>
+  <p>
+    I wanted to give you something a little different.<br>
+    Something small, but made just for you.
+  </p>
+  <p>Please open this letter 💌</p>
+  <button class="yes" onclick="openLetter()">Open</button>
+</div>
+
+<script>
+  const screen = document.getElementById("screen");
+
+  function openLetter() {
+    screen.innerHTML = `
+      <h2>Ann 💘</h2>
+      <p>Will you be my Valentine?</p>
+      <button class="yes" onclick="yesClicked()">Yes 💕</button>
+      <button class="no" id="noBtn">No 💔</button>
+    `;
+
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("touchstart", moveNo);
+    noBtn.addEventListener("mouseover", moveNo);
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+  }
+
+  function yesClicked() {
+    screen.innerHTML = `
+      <h2>YAY 🥰</h2>
+      <p>
+        This wasn’t just a question.<br><br>
+        It’s me choosing you and wanting you to know<br>
+        how much i care for you and want you to be my everything.
+      </p>
+      <p>I love you 💘</p>
+    `;
+  }
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 500);
+</script>
+
+</body>
+</html>
